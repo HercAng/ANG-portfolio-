@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hcdang.dev | Herc Ceejay D. Ang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <div class="cyber-grid"></div>
+  <div class="crt-overlay"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">hcdang.dev<span class="cursor">_</span></a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#terminal-section">~/terminal</a>
+        <a href="#skills">~/skills</a>
+        <a href="#certifications">~/licenses</a>
+        <a href="#credentials">~/honors</a>
+        <a href="#projects">~/work</a>
+        <a href="#contact">~/contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="matrix-toggle" class="btn-chip" type="button">[MATRIX: ON]</button>
+        <button id="menu-toggle" class="btn-chip mobile-only" type="button" aria-expanded="false">[MENU]</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero spotlight-card">
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+
+      <div class="hero-grid">
+        <!-- Left Telemetry Column -->
+        <div class="hero-info">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>SYS_TELEMETRY // MANILA_NODE // LOCKED</span>
+          </div>
+
+          <h1 id="scramble-name" class="hero-title" data-text="HERC CEEJAY D. ANG">HERC CEEJAY D. ANG</h1>
+
+          <ul class="role-list">
+            <li>Currently 1st-Year BS Information Technology Student at Mapúa University Makati</li>
+            <li>Ex-Media Coverage Head &amp; Project Committee at Mapúa ICTC</li>
+          </ul>
+
+          <p class="hero-bio">
+            IT undergraduate building clean web interfaces, C++ &amp; Python solutions, and visual media systems with precision and security-first discipline.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              [LINKEDIN_PROFILE ↗]
+            </a>
+            <a href="mailto:hercang08@gmail.com" class="btn-outline">
+              [CONTACT VIA GMAIL]
+            </a>
+            <button id="redecode-btn" class="btn-ghost" type="button">[↻ RE-DECODE ID]</button>
+          </div>
+        </div>
+
+        <!-- Right Locked Circular LinkedIn Profile HUD -->
+        <aside class="profile-hud" aria-label="LinkedIn Profile HUD">
+          <div class="avatar-orbit-wrapper">
+            <div class="orbit-ring ring-outer"></div>
+            <div class="orbit-ring ring-dashed"></div>
+
+            <div class="avatar-circle">
+              <img
+                id="profile-photo"
+                src="934137330_1550016110263032_6057044855363062078_n.jpg"
+                alt="Herc Ceejay D. Ang Portrait"
+              />
+              <div id="avatar-fallback" class="avatar-fallback" hidden>HCA</div>
+            </div>
+
+            <!-- Circular Social Orbit Nodes -->
+            <a
+              href="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="orbit-node node-li"
+              title="LinkedIn Profile"
+              aria-label="LinkedIn"
+            >in</a>
+
+            <a
+              href="https://web.facebook.com/cj.dorao/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="orbit-node node-fb"
+              title="Facebook: cj.dorao"
+              aria-label="Facebook"
+            >fb</a>
+
+            <a
+              href="https://www.instagram.com/cejg_haha/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="orbit-node node-ig"
+              title="Instagram: @cejg_haha"
+              aria-label="Instagram"
+            >ig</a>
+
+            <a
+              href="mailto:hercang08@gmail.com"
+              class="orbit-node node-gm"
+              title="Gmail: hercang08@gmail.com"
+              aria-label="Gmail"
+            >@</a>
+          </div>
+
+          <div class="hud-caption">
+            <span class="hud-handle">@hcdang // VERIFIED_NODE [LOCKED]</span>
+            <p class="hud-subtext">
+              Currently 1st-Year BS Information Technology Student at Mapúa University Makati &bull; Ex-Media Coverage Head &amp; Project Committee at Mapúa ICTC
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Terminal Section -->
+    <section id="terminal-section" class="section">
+      <div class="section-header">
+        <span class="section-tag">// 01. INTERACTIVE_CLI</span>
+        <h2>Command Line Interface</h2>
+      </div>
+
+      <div class="terminal-window spotlight-card">
+        <div class="terminal-bar">
+          <div class="dots">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot crimson"></span>
+          </div>
+          <span class="terminal-title">guest@hcdang.dev: ~ (locked)</span>
+          <button id="clear-cli-btn" class="btn-mini" type="button">CLEAR</button>
+        </div>
+
+        <div id="cli-output" class="cli-output" role="log" aria-live="polite">
+          <div class="cli-line system">Welcome to hcdang.dev locked shell. Type <span class="accent">help</span> or tap a command chip below.</div>
+        </div>
+
+        <div class="cli-chips">
+          <button class="chip-cmd" data-cmd="whoami">whoami</button>
+          <button class="chip-cmd" data-cmd="skills">skills</button>
+          <button class="chip-cmd" data-cmd="licenses">licenses</button>
+          <button class="chip-cmd" data-cmd="leadership">leadership</button>
+          <button class="chip-cmd" data-cmd="projects">projects</button>
+          <button class="chip-cmd" data-cmd="socials">socials</button>
+          <button class="chip-cmd" data-cmd="gmail">gmail</button>
+        </div>
+
+        <form id="cli-form" class="cli-input-row" autocomplete="off">
+          <span class="prompt">hcdang.dev:~$</span>
+          <input id="cli-input" type="text" placeholder="Enter command (e.g., whoami, licenses, gmail)..." aria-label="Terminal command input" />
+          <button type="submit" class="btn-chip">EXEC</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LinkedIn-Aligned Skills -->
+    <section id="skills" class="section">
+      <div class="section-header">
+        <span class="section-tag">// 02. VERIFIED_CAPABILITIES</span>
+        <h2>Skills &amp; Technical Stack</h2>
+      </div>
+
+      <div class="filter-bar" id="skill-filters">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="programming">PROGRAMMING</button>
+        <button class="filter-btn" data-filter="web">WEB_DEV</button>
+        <button class="filter-btn" data-filter="media">MEDIA &amp; OPS</button>
+      </div>
+
+      <div class="cards-grid" id="skills-grid">
+        <article class="card spotlight-card" data-category="programming">
+          <div class="card-top">
+            <span class="badge">PROGRAMMING</span>
+            <span class="metric">CORE</span>
+          </div>
+          <h3>C++ Programming</h3>
+          <p>Structured programming, input validation loops, multidimensional arrays, and algorithmic problem-solving.</p>
+          <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+        </article>
+
+        <article class="card spotlight-card" data-category="programming">
+          <div class="card-top">
+            <span class="badge">PROGRAMMING</span>
+            <span class="metric">CORE</span>
+          </div>
+          <h3>Python Programming</h3>
+          <p>Scripting, automation logic, data structures, and computational problem-solving workflows.</p>
+          <div class="bar-track"><div class="bar-fill" style="width: 85%"></div></div>
+        </article>
+
+        <article class="card spotlight-card" data-category="web">
+          <div class="card-top">
+            <span class="badge">WEB_DEV</span>
+            <span class="metric">FRONTEND</span>
+          </div>
+          <h3>HTML5, CSS3 &amp; JavaScript</h3>
+          <p>Responsive semantic layouts, interactive DOM interfaces, CSS Grid/Flexbox, and modern UI styling.</p>
+          <div class="bar-track"><div class="bar-fill" style="width: 90%"></div></div>
+        </article>
+
+        <article class="card spotlight-card" data-category="media">
+          <div class="card-top">
+            <span class="badge">MEDIA &amp; OPS</span>
+            <span class="metric">LEADERSHIP</span>
+          </div>
+          <h3>Media Coverage &amp; Visual Design</h3>
+          <p>Event photo/video documentation, creative direction, and digital publicity assets for Mapúa ICTC.</p>
+          <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+        </article>
+
+        <article class="card spotlight-card" data-category="media">
+          <div class="card-top">
+            <span class="badge">MEDIA &amp; OPS</span>
+            <span class="metric">COORDINATION</span>
+          </div>
+          <h3>Project Committee Operations</h3>
+          <p>Cross-team event logistics, documentation tracking, and student organization project execution.</p>
+          <div class="bar-track"><div class="bar-fill" style="width: 89%"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Licenses & Certifications (Locked LinkedIn Sync) -->
+    <section id="certifications" class="section">
+      <div class="section-header row-between">
+        <div>
+          <span class="section-tag">// 03. LICENSES &amp; CERTIFICATIONS [LOCKED]</span>
+          <h2>Licenses &amp; Certifications</h2>
+        </div>
+        <div class="header-actions">
+          <a href="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/details/certifications/" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            [VIEW ON LINKEDIN ↗]
+          </a>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="certs-grid">
+        <article class="card spotlight-card">
+          <div class="card-top">
+            <span class="badge">CERTIFICATE OF PARTICIPATION</span>
+            <span class="metric">JAN 2026</span>
+          </div>
+          <h3>Leadership and Supervisory Skills</h3>
+          <p>Issued January 30, 2026 &bull; Verified leadership, team coordination, and supervisory operations training.</p>
+          <div class="card-footer">
+            <a href="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/details/certifications/" target="_blank" rel="noopener noreferrer" class="link-accent">
+              [VERIFY CREDENTIAL ↗]
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Honors & Leadership -->
+    <section id="credentials" class="section">
+      <div class="section-header">
+        <span class="section-tag">// 04. HONORS &amp; ORGANIZATIONS</span>
+        <h2>Leadership &amp; Recognition</h2>
+      </div>
+
+      <div class="cards-grid two-col">
+        <article class="card spotlight-card">
+          <div class="card-top">
+            <span class="badge">HONORS &amp; AWARDS</span>
+            <span class="metric">2024</span>
+          </div>
+          <h3>Verses and Visuals 2024</h3>
+          <p>Recognized participant in creative visual arts and literary expression showcase.</p>
+          <div class="card-footer">
+            <a href="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/" target="_blank" rel="noopener noreferrer" class="link-accent">
+              [LINKEDIN PROFILE ↗]
+            </a>
+          </div>
+        </article>
+
+        <article class="card spotlight-card">
+          <div class="card-top">
+            <span class="badge">ORGANIZATIONS</span>
+            <span class="metric">MAPÚA</span>
+          </div>
+          <h3>Campus Leadership &amp; Creatives</h3>
+          <ul class="clean-list">
+            <li><strong>Mapúa ICTC:</strong> Ex-Media Coverage Head &amp; Project Committee Member</li>
+            <li><strong>The Glee Club (Mapúa SHS):</strong> Creatives Committee Member</li>
+            <li><strong>Visual Arts Club (Mapúa SHS):</strong> Committee Member</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Work -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <span class="section-tag">// 05. FEATURED_WORK</span>
+        <h2>Verified Operations</h2>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card spotlight-card">
+          <div class="card-top">
+            <span class="badge">MEDIA &amp; PROJECT OPS</span>
+            <span class="metric">MAPÚA ICTC</span>
+          </div>
+          <h3>Mapúa ICTC Media &amp; Event Coverage</h3>
+          <p>
+            Directed event documentation, media coverage pipelines, and visual branding deliverables across Mapúa University ICTC initiatives.
+          </p>
+          <div class="card-footer">
+            <button id="inspect-work-btn" class="btn-outline" type="button">[INSPECT_LOG]</button>
+            <a href="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/" target="_blank" rel="noopener noreferrer" class="link-accent">
+              [LINKEDIN ↗]
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact & Direct Mail Uplink -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <span class="section-tag">// 06. SECURE_UPLINK</span>
+        <h2>Connect &amp; Direct Contact</h2>
+      </div>
+
+      <div class="social-grid">
+        <div class="card spotlight-card">
+          <span class="badge">LINKEDIN</span>
+          <h3>Herc Ceejay D. Ang</h3>
+          <p class="mono-small">linkedin.com/in/herc-ceejay-ang-51133a2a6</p>
+          <div class="btn-pair">
+            <a href="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/" target="_blank" rel="noopener noreferrer" class="btn-primary">[OPEN ↗]</a>
+            <button class="btn-chip copy-btn" data-copy="https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/">[COPY_URL]</button>
+          </div>
+        </div>
+
+        <div class="card spotlight-card">
+          <span class="badge">GMAIL DIRECT</span>
+          <h3>hercang08@gmail.com</h3>
+          <p class="mono-small">Direct Academic &amp; Project Inquiries</p>
+          <div class="btn-pair">
+            <a href="mailto:hercang08@gmail.com" class="btn-primary">[EMAIL ↗]</a>
+            <button class="btn-chip copy-btn" data-copy="hercang08@gmail.com">[COPY_EMAIL]</button>
+          </div>
+        </div>
+
+        <div class="card spotlight-card">
+          <span class="badge">FACEBOOK</span>
+          <h3>cj.dorao</h3>
+          <p class="mono-small">web.facebook.com/cj.dorao/</p>
+          <div class="btn-pair">
+            <a href="https://web.facebook.com/cj.dorao/" target="_blank" rel="noopener noreferrer" class="btn-outline">[OPEN ↗]</a>
+            <button class="btn-chip copy-btn" data-copy="https://web.facebook.com/cj.dorao/">[COPY_URL]</button>
+          </div>
+        </div>
+
+        <div class="card spotlight-card">
+          <span class="badge">INSTAGRAM</span>
+          <h3>@cejg_haha</h3>
+          <p class="mono-small">instagram.com/cejg_haha/</p>
+          <div class="btn-pair">
+            <a href="https://www.instagram.com/cejg_haha/" target="_blank" rel="noopener noreferrer" class="btn-outline">[OPEN ↗]</a>
+            <button class="btn-chip copy-btn" data-copy="https://www.instagram.com/cejg_haha/">[COPY_URL]</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Mail Composer -->
+      <form id="gmail-composer" class="card spotlight-card mail-box">
+        <h3>Direct Mail Uplink &rarr; hercang08@gmail.com</h3>
+        <div class="form-row">
+          <input type="text" id="mail-sender" placeholder="Your Name" required />
+          <input type="text" id="mail-subject" placeholder="Subject (e.g., Collaboration / Inquiry)" required />
+        </div>
+        <textarea id="mail-body" rows="3" placeholder="Write your message..." required></textarea>
+        <button type="submit" class="btn-primary">[TRANSMIT VIA GMAIL ↗]</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 hcdang.dev &mdash; Herc Ceejay D. Ang. All systems operational.</p>
+  </footer>
+
+  <!-- Modal: Work Log Inspector -->
+  <div id="work-modal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>SYS_LOG // Mapúa ICTC Media &amp; Event Coverage</h3>
+        <button id="close-work-modal" class="btn-mini" type="button">[X]</button>
+      </div>
+      <pre class="code-block"><code>[ROLE]: Ex-Media Coverage Head &amp; Project Committee
+[ORG]: Information and Communications Technology Club (Mapúa ICTC)
+[SCOPE]:
+  - Led visual coverage and event photography/videography teams
+  - Coordinated project timelines and committee deliverables
+  - Produced digital media assets for campus-wide ICTC initiatives
+[VERIFICATION]: https://www.linkedin.com/in/herc-ceejay-ang-51133a2a6/</code></pre>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
